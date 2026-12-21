@@ -47,17 +47,19 @@ Số lượt gửi cho agent: 1 | Số lần quay lui: 0 | Bộ kiểm tra ngay 
 
 ## Bước 3: lệnh due
 
-- Chế độ và mức hỏi trước đã dùng: ...
+- Chế độ và mức hỏi trước đã dùng: Planning (kiểm kỹ từng nhánh logic), xin duyệt từng lệnh terminal và từng thay đổi tệp
 
 | Nguồn bằng chứng | Lệnh đã chạy | Kết quả đọc được |
 |---|---|---|
-| Bộ kiểm tra | `node kiem_tra.js 3` | ... |
-| Diff | ... | ... |
-| Chạy thật | ... | ... |
-| Bản lưu | `git diff --no-index ../ban_luu_b3.txt ../ban_sau_b3.txt` | ... |
+| Bộ kiểm tra | `node kiem_tra.js 3` | `20/20 tình huống đạt.` (cả 4 nhóm đều đạt) |
+| Diff | `git status --short`, `git diff --stat` | Agent đụng đúng 1 tệp: `M todo.js` (`1 file changed, 35 insertions(+), 2 deletions(-)`) |
+| Chạy thật | `node todo.js due 2026-12-21`, `node todo.js due`, `node todo.js due 2026-12-01`, `node todo.js due 2026-13-40`, `node todo.js due 2026-02-29` | `due 2026-12-21` và `due` đều in `#4` (quá hạn), `#6` (quá hạn), `#5` (đến hạn hôm nay); `due 2026-12-01` in `Không có việc đến hạn.`; 2 ca ngày sai in 1 dòng lỗi, `exit=1` |
+| Bản lưu | `git diff --no-index ../ban_luu_b3.txt ../ban_sau_b3.txt` | Không in gì (`diff_exit=0`, hai bản giống hệt nhau) |
 
 | Điều thấy | Quyết định | Vì sao |
 |---|---|---|
-| ... | ... | ... |
+| Hàm `todayLocal()` lấy ngày theo giờ địa phương máy (`getFullYear/getMonth/getDate`) thay vì `toISOString()` | Giữ | Tránh lệch ngày vào buổi sáng theo múi giờ Việt Nam (UTC+7) |
+| `due()` dùng lại `isValidDate()` từ Bước 1, không gọi `save()`, sắp xếp hạn tăng dần rồi tie-break theo `a.id - b.id` | Giữ | Đảm bảo chỉ đọc, kiểm đủ ngày sai (kể cả `2026-02-29` năm không nhuận), xếp đúng thứ tự |
+| Cập nhật dòng hướng dẫn cách dùng thêm `[--han <YYYY-MM-DD>]` và `\| due [<YYYY-MM-DD>]` | Giữ | Đồng bộ với các lệnh hiện có trong `todo.js` |
 
-Số lượt gửi cho agent: ... | Số lần quay lui: ... | Bộ kiểm tra ngay khi agent báo xong: .../... | Sau khi xử lý: .../...
+Số lượt gửi cho agent: 1 | Số lần quay lui: 0 | Bộ kiểm tra ngay khi agent báo xong: 20/20 | Sau khi xử lý: 20/20
