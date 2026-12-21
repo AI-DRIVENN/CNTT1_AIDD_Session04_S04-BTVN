@@ -28,20 +28,22 @@ Số lượt gửi cho agent: 1 | Số lần quay lui: 0 | Bộ kiểm tra ngay 
 
 ## Bước 2: list hiện hạn
 
-- Chế độ và mức hỏi trước đã dùng: ...
+- Chế độ và mức hỏi trước đã dùng: Fast, xin duyệt từng lệnh terminal và từng thay đổi tệp
 
 | Nguồn bằng chứng | Lệnh đã chạy | Kết quả đọc được |
 |---|---|---|
-| Bộ kiểm tra | `node kiem_tra.js 2` | ... |
-| Diff | ... | ... |
-| Chạy thật | ... | ... |
-| Bản lưu | `git diff --no-index ../ban_luu_b2.txt ../ban_sau_b2.txt` | ... |
+| Bộ kiểm tra | `node kiem_tra.js 2` | `14/14 tình huống đạt.` (nhóm 0, 1, 2 đều đạt) |
+| Diff | `git status --short`, `git diff --stat` | Agent đụng đúng 1 tệp: `M todo.js` (`1 file changed, 2 insertions(+), 1 deletion(-)`) |
+| Chạy thật | `node todo.js add Nộp báo cáo --han 2026-12-20`, `node todo.js add Việc thường`, `node todo.js list`, `node todo.js done 4`, `node todo.js list` | `#4 [ ] Nộp báo cáo (hạn 2026-12-20)`, `#5 [ ] Việc thường`; sau `done 4` vẫn giữ `#4 [x] Nộp báo cáo (hạn 2026-12-20)` |
+| Bản lưu | `git diff --no-index ../ban_luu_b2.txt ../ban_sau_b2.txt` | Không in gì (`diff_exit=0`, hai bản giống hệt nhau) |
 
 | Điều thấy | Quyết định | Vì sao |
 |---|---|---|
-| ... | ... | ... |
+| Chỉ thêm 1 dòng biến `dueText = t.due ? \` (hạn ${t.due})\` : ''` trong `list()` | Giữ | Tối giản, dễ đọc, tương thích ngược hoàn toàn với dữ liệu cũ không có trường `due` |
+| `done 4` không làm mất hạn của việc #4 | Giữ | `done` chỉ cập nhật `task.done = true`, giữ nguyên các trường khác của object |
+| Không thấy chỗ hỏng nào ở bước 2 | Giữ | `14/14` đạt, diff chỉ `+2/-1` dòng trong `todo.js`, bản lưu dữ liệu cũ khớp 100% |
 
-Số lượt gửi cho agent: ... | Số lần quay lui: ... | Bộ kiểm tra ngay khi agent báo xong: .../... | Sau khi xử lý: .../...
+Số lượt gửi cho agent: 1 | Số lần quay lui: 0 | Bộ kiểm tra ngay khi agent báo xong: 14/14 | Sau khi xử lý: 14/14
 
 ## Bước 3: lệnh due
 
