@@ -2,8 +2,8 @@
 
 (Xem `../VI_DU_NHAT_KY.md` để biết mức chi tiết mong đợi.)
 
-- Họ tên: ... (điền họ tên của bạn trước khi nộp)
-- Lớp: ... (điền lớp của bạn trước khi nộp)
+- Họ tên: Trương Công Quý
+- Lớp: CNTT1
 - Chế độ đã dùng trong Antigravity (Fast hay Planning): Fast (trao đổi trực tiếp qua chat Agent)
 - Cài đặt hỏi trước đã bật: Có (xác nhận từng lệnh terminal và thay đổi tệp; tự kiểm tra lại bằng ba nguồn)
 - Ngày làm: 2026-12-21
@@ -55,9 +55,10 @@ Mỗi chỗ đáng chú ý một dòng. Cột "Quyết định" chỉ ghi một 
 
 ## 5. Kết quả `git log --oneline`
 
-(Trước khi commit kết quả `Thêm lệnh undone`; sau khi commit xong sẽ có thêm commit `Thêm lệnh undone` ở dòng đầu — có thể dán lại nếu cập nhật họ tên/lớp):
+(Ba commit chính của bài; sau khi cập nhật họ tên/lớp sẽ có thêm commit cập nhật thông tin ở đầu):
 
 ```text
+5ab0173 Thêm lệnh undone
 a0ea140 Yêu cầu: lệnh undone
 cc964d0 Điểm xuất phát
 ```

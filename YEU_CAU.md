@@ -1,7 +1,7 @@
 # Yêu cầu cho lệnh `undone`
 
-Họ tên: ...
-Lớp: ...
+Họ tên: Trương Công Quý
+Lớp: CNTT1
 
 ## Khung yêu cầu
 
