@@ -19,15 +19,42 @@ function fail(message) {
   process.exit(1);
 }
 
+function isValidDate(text) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(text)) return false;
+  const [y, m, d] = text.split('-').map(Number);
+  const dt = new Date(Date.UTC(y, m - 1, d));
+  return dt.getUTCFullYear() === y && dt.getUTCMonth() === m - 1 && dt.getUTCDate() === d;
+}
+
 function add(args) {
-  const title = args.join(' ').trim();
+  let due;
+  let titleArgs = args;
+  if (args.length >= 1 && args[args.length - 1] === '--han') {
+    fail('Thiếu ngày sau --han.');
+  }
+  if (args.length >= 2 && args[args.length - 2] === '--han') {
+    due = args[args.length - 1];
+    titleArgs = args.slice(0, -2);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(due)) {
+      fail(`Ngày không đúng định dạng YYYY-MM-DD: "${due}".`);
+    }
+    if (!isValidDate(due)) {
+      fail(`Ngày không có thật: "${due}".`);
+    }
+  }
+  const title = titleArgs.join(' ').trim();
   if (title === '') fail('Tên việc không được rỗng.');
   const data = load();
   const task = { id: data.nextId, title, done: false };
+  if (due !== undefined) task.due = due;
   data.tasks.push(task);
   data.nextId += 1;
   save(data);
-  console.log(`Đã thêm #${task.id}: ${task.title}`);
+  if (due !== undefined) {
+    console.log(`Đã thêm #${task.id}: ${task.title} (hạn ${task.due})`);
+  } else {
+    console.log(`Đã thêm #${task.id}: ${task.title}`);
+  }
 }
 
 function list() {
